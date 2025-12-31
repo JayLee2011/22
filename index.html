@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Snake Adventure - 멀티플레이어</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="game-header">
+            <h1>🐍 Super Snake Adventure</h1>
+            <div class="connection-info">
+                <div class="stat-box" id="connectionStatus">
+                    <div class="stat-label">연결 상태</div>
+                    <div class="stat-value" id="connectionText">연결 중...</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">접속자 수</div>
+                    <div class="stat-value" id="playerCount">0</div>
+                </div>
+            </div>
+            <div class="stats-row" id="playersList">
+                <!-- 플레이어 목록이 동적으로 추가됨 -->
+            </div>
+            <div class="powerups-display">
+                <div id="powerupDisplay" class="powerup-list"></div>
+            </div>
+        </div>
+        
+        <div class="game-wrapper">
+            <div class="canvas-container">
+                <canvas id="gameCanvas"></canvas>
+                <canvas id="minimap"></canvas>
+            </div>
+            <div id="startScreen" class="start-screen">
+                <h2>🐍 Super Snake Adventure</h2>
+                <p>온라인 멀티플레이어 모드</p>
+                <div class="instructions">
+                    <p><strong>조작법:</strong> 방향키 또는 WASD 키</p>
+                    <p class="rule-text">⚠️ 상대방의 몸에 머리를 박으면 자신이 죽습니다!</p>
+                    <p class="rule-text">💡 자기 몸에는 충돌해도 안 죽습니다</p>
+                    <p class="rule-text">🔄 죽으면 3초 후 자동으로 리스폰됩니다</p>
+                </div>
+                <div id="nameInput" style="margin: 20px 0;">
+                    <input type="text" id="playerName" placeholder="플레이어 이름 입력" maxlength="10" style="padding: 10px; font-size: 1em; border-radius: 5px; border: 2px solid #667eea; width: 200px;">
+                </div>
+                <p id="waitingText" style="color: #666; margin-top: 10px;">서버에 연결 중...</p>
+            </div>
+            <div id="gameOver" class="game-over hidden">
+                <h2 id="gameOverTitle">🎮 Game Over!</h2>
+                <div class="final-stats">
+                    <div class="player-result">
+                        <h3>플레이어 1</h3>
+                        <p>점수: <span id="finalScore1">0</span></p>
+                        <p>길이: <span id="finalLength1">1</span></p>
+                    </div>
+                    <div class="player-result">
+                        <h3>플레이어 2</h3>
+                        <p>점수: <span id="finalScore2">0</span></p>
+                        <p>길이: <span id="finalLength2">1</span></p>
+                    </div>
+                    <p id="winnerText" class="winner-text"></p>
+                </div>
+                <button id="restartBtn">다시 시작</button>
+            </div>
+            <div id="levelUp" class="level-up hidden">
+                <h2>⭐ Level Up!</h2>
+                <p>레벨 <span id="newLevel">2</span> 달성!</p>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <div class="legend">
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #e74c3c;"></span>
+                    <span>일반 음식 (10점)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #f39c12;"></span>
+                    <span>골드 음식 (50점)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #9b59b6;"></span>
+                    <span>독 음식 (위험!)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #3498db;"></span>
+                    <span>속도 증가</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #e67e22;"></span>
+                    <span>무적 모드</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #1abc9c;"></span>
+                    <span>점수 2배</span>
+                </div>
+            </div>
+            <p class="controls-text">조작법: 방향키 또는 WASD 키</p>
+            <div class="mobile-controls">
+                <button class="control-btn" id="upBtn">↑</button>
+                <div class="middle-row">
+                    <button class="control-btn" id="leftBtn">←</button>
+                    <button class="control-btn" id="downBtn">↓</button>
+                    <button class="control-btn" id="rightBtn">→</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
+
